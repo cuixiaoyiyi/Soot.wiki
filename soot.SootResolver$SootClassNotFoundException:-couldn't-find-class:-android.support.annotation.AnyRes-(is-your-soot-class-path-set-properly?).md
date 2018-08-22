@@ -1,6 +1,7 @@
 #MACOS X 命令行执行 解析APK
 
 java -cp sootclasses-trunk-jar-with-dependencies.jar soot.Main -android-jars /Users/***/Library/Android/sdk/platforms -process-dir app-debug.apk -output-dir  /Users/***/Desktop/isca/workspace/outputsoot/app-debug
+
 #报错 <br />
 APK file on process dir, but chosen src-prec does not support loading APKs
 Found dex file 'classes.dex' with 2185 classes in '/Users/***/Desktop/isca/workspace/app-debug.apk'
@@ -15,7 +16,7 @@ soot.SootResolver$SootClassNotFoundException: couldn't find class: android.suppo
 	at soot.Scene.loadClassAndSupport(Scene.java:839)
 	at soot.Scene.loadNecessaryClasses(Scene.java:1594)
 	at soot.Main.run(Main.java:250)
-	at soot.Main.main(Main.java:147)
+	at soot.Main.main(Main.java:147)<br />
 #解决方案 <br />
 添加 -src-prec  apk （该参数用于指定类型， Sets source precedence to format files）
 修改为：java -cp sootclasses-trunk-jar-with-dependencies.jar soot.Main -android-jars /Users/***/Library/Android/sdk/platforms -process-dir app-debug.apk -output-dir  /Users/***/Desktop/isca/workspace/outputsoot/app-debug -src-prec  apk 
