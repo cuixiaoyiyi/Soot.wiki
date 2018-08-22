@@ -1,8 +1,9 @@
 #命令行执行
-
+```
     java -cp sootclasses-trunk-jar-with-dependencies.jar soot.Main -f J -cp . HHest
+```
 #报错
-
+```
 java.lang.NullPointerException
 	at soot.JastAddJ.Program.initPaths(Program.java:336)
 	at soot.SootResolver.initializeProgram(SootResolver.java:90)
@@ -20,7 +21,7 @@ java.lang.NullPointerException
 	at soot.Scene.loadNecessaryClasses(Scene.java:1582)
 	at soot.Main.run(Main.java:250)
 	at soot.Main.main(Main.java:147)
-
+```
 #原因 jdk版本高于1.7
 
 #解决方案 切换jdk版本为1.7
