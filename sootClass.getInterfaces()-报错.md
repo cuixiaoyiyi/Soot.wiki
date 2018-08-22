@@ -13,9 +13,14 @@ Otherwise, try whole-program mode (-w).
 #原因 <br />
 sootClass中
 ```
- public int getInterfaceCount() {
+   /**
+   * Returns a backed Chain of the interfaces that are directly implemented by this class. (see getInterfaceCount())
+   */
+
+  @SuppressWarnings("unchecked")
+  public Chain<SootClass> getInterfaces() {
     checkLevel(HIERARCHY);
-    return interfaces == null ? 0 : interfaces.size();
+    return interfaces == null ? EmptyChain.v() : interfaces;
   }
 
   /**
