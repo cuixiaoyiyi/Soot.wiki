@@ -1,8 +1,16 @@
 #Soot框架为静态扫描工具 <br />
 相当于用IDE静态查看代码<br />
+#注意事项
 
 所有的.java 被解析为 SootClass
-
+```
+   Chain<SootClass> sootClasses = sootClassesScene.v().getClasses();
+    /***
+        这种方式获取的sootClasses是不完整的，其sootClasses、sootMethod获取没有问题，
+        但是Body不会取到，都是null，调用Body会报错“No method source set for method”
+        这种方式适合只有SootClass和SootMethod的分析，涉及到每行代码则无能为力
+    **/       
+```
 ## SootClass中有
 ```
 getFields() //class成员变量集合
