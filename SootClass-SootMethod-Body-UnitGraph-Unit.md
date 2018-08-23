@@ -1,8 +1,6 @@
 #Soot框架为静态扫描工具 <br />
 相当于用IDE静态查看代码<br />
 #注意事项
-
-所有的.java 被解析为 SootClass
 ```
    Chain<SootClass> sootClasses = sootClassesScene.v().getClasses();
     /***
@@ -11,6 +9,36 @@
         这种方式适合只有SootClass和SootMethod的分析，涉及到每行代码则无能为力
     **/       
 ```
+官方的获得Body的方式是自定义Transformer
+```
+public class YourTransformer extends BodyTransformer {
+	@Override
+	protected void internalTransform(Body body, String phaseName, Map<String, String> options) {
+
+           //do sth with the body
+           //值得注意的是，soot解析使用的是多线程，internalTransform会在不同线程中执行，因此注意多线程问题
+
+        }
+
+```
+使用YourTransformer
+```
+Pack pack = PackManager.v().getPack("jtp");
+YourTransformer transformer = new YourTransformer();
+String phaseName = "jtp.yourAndroidApk");
+Transform transform = new Transform(phaseName, transformer);
+pack.add(transform);
+soot.Main.main(soot_args);
+```
+###框架疑惑
+```
+一直有个不明白的问题，理论上来讲，如果拿到SootClass集合，对SootClass集合做遍历会很方便
+SootClasses->SootClass->SootMethod->Body->UnitGraph->Unit->Expression
+但是目前的框架并不支持这种自上而下的遍历，而是需要从internalTransform方法中利用Body自己构建整个SootClass集合
+有人提了相同的问题，但是官方团队不置可否（认为这是一个内部问题）
+https://mailman.cs.mcgill.ca/pipermail/soot-list/2015-July/008165.html
+```
+所有的.java 被解析为 SootClass
 ## SootClass中有
 ```
 getFields() //class成员变量集合
