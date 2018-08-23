@@ -17,7 +17,7 @@ public class YourTransformer extends BodyTransformer {
 ```
 该方法被异步执行，神奇的是这种方式执行完之后mSootClasses->SootClass->SootMethod->Body 依然会报下面的错误，原因待查
 ```
-java.lang.RuntimeException: No method source set for method <com.shunshunliuxue.FreeApplyActivity: void onResume()>
+java.lang.RuntimeException: No method source set for method <YourClass: void onResume()>
 	at soot.SootMethod.getBodyFromMethodSource(SootMethod.java:123)
 	at soot.SootMethod.retrieveActiveBody(SootMethod.java:385)
 ```
