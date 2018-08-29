@@ -10,7 +10,7 @@ https://mailman.cs.mcgill.ca/pipermail/soot-list/2018-March/008909.html
 
 
 # 替代方案
-使用命令行模拟执行 如
+使用命令行模拟执行 如 Python script
 ```
 import os
 
